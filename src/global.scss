@@ -36,3 +36,7 @@
  */
 
 @import "@ionic/angular/css/palettes/dark.class.css";
+
+body {
+  background: var(--app-color-neutral-950);
+}

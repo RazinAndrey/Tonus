@@ -52,3 +52,9 @@
   --app-color-red: #b23b36;
   --app-color-sky: #0b6d9b;
 }
+
+// Ionic's dark palette sets its own black background; keep the app surface instead.
+:root.ion-palette-dark.md,
+:root.ion-palette-dark.ios {
+  --ion-background-color: var(--app-color-neutral-950);
+}

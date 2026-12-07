@@ -3,22 +3,25 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  background: var(--app-color-neutral-950);
 }
 
 ion-content {
   flex: 1;
   min-height: 0;
-  --background: var(--app-color-neutral-950);
   --color: var(--app-color-neutral-0);
   --padding-top: var(--page-content-padding-top, 16px);
 }
 
 @media (min-width: 768px) {
+  :host {
+    width: 100%;
+    max-width: 1200px;
+    align-self: flex-start;
+  }
+
   ion-content {
     --padding-start: 24px;
     --padding-end: 24px;
     --padding-top: var(--page-content-padding-top, 0px);
   }
-
 }
