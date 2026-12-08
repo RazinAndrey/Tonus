@@ -21,25 +21,8 @@ export const routes: Routes = [
       },
       {
         path: 'trainings',
-        data: { titleKey: 'nav.trainings', subtitleKey: 'page.trainingsSubtitle' },
-        loadComponent: () =>
-          import('./features/trainings/trainings.page').then((m) => m.TrainingsPage),
-      },
-      {
-        path: 'trainings/training-form',
-        data: { titleKey: 'page.createTraining' },
-        loadComponent: () =>
-          import('./features/trainings/training-form/training-form.component').then(
-            (c) => c.TrainingFormComponent,
-          ),
-      },
-      {
-        path: 'trainings/training-form/:conferenceId',
-        data: { titleKey: 'page.editTraining' },
-        loadComponent: () =>
-          import('./features/trainings/training-form/training-form.component').then(
-            (c) => c.TrainingFormComponent,
-          ),
+        loadChildren: () =>
+          import('./features/trainings/trainings.routes').then((m) => m.TRAININGS_ROUTES),
       },
       {
         path: 'calendar',

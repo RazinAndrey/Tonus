@@ -4,20 +4,20 @@ import { IonSearchbar } from '@ionic/angular';
 import { LanguageService } from '../../../core/services/language.service';
 
 @Component({
-  selector: 'app-search',
-  templateUrl: './search.component.html',
-  styleUrls: ['./search.component.scss'],
+  selector: 'app-searchbar',
+  templateUrl: './searchbar.component.html',
+  styleUrls: ['./searchbar.component.scss'],
   imports: [IonSearchbar],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => SearchComponent),
+      useExisting: forwardRef(() => SearchbarComponent),
       multi: true,
     },
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SearchComponent implements ControlValueAccessor {
+export class SearchbarComponent implements ControlValueAccessor {
   protected readonly languageService = inject(LanguageService);
   readonly placeholder = input<string>();
   protected readonly value = signal('');
